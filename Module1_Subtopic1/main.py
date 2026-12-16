@@ -1,14 +1,30 @@
 from record_adt import SensorNodeADT
 
-node = SensorNodeADT("Paris Ethan Axel M. Porteza", "20241000027", 7)
-node.initialize()
 
-readings = [9, 13, 17, 21, 25, 29, 33]
-for r in readings:
-    node.insert_record(r)
+def main() -> None:
+    sensor = SensorNodeADT(
+        student_name="Paris Ethan Axel M. Porteza",
+        student_id="20241000027",
+        capacity=7,
+    )
+    sensor.initialize()
 
-# Test overflow (N + 1)
-node.insert_record(37)
+    # Personalized sequence: N=7 readings starting at Y=9, stepping by 4
+    personalized_readings = [9, 13, 17, 21, 25, 29, 33]
 
-node.display_all()
-print("Refined Metrics:", node.compute_refined_metric())
+    print("Inserting personalized sensor readings...")
+    for reading in personalized_readings:
+        sensor.insert_record(reading)
+
+    # Attempt N + 1 insertion to verify overflow finiteness
+    print("\nAttempting N + 1 insertion (37) to test overflow handling...")
+    sensor.insert_record(37)
+
+    print()
+    sensor.display_all()
+    metrics = sensor.compute_refined_metric()
+    print(f"Refined Metrics : {metrics}")
+
+
+if __name__ == "__main__":
+    main()
